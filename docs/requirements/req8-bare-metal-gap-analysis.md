@@ -48,7 +48,7 @@
 
 - **Proto definition:** [`baremetal_instance_type.proto`](https://github.com/osac-project/fulfillment-service/blob/main/proto/public/osac/public/v1/baremetal_instance_type.proto)
   exists with `BareMetalInstance`, `BareMetalInstanceSpec`, `BareMetalInstanceStatus`
-- **REST API:** `/api/fulfillment/v1/baremetal_instances` — CRUD endpoints
+- **REST API:** `/api/fulfillment/v1/bare_metal_instances` — CRUD endpoints
 - **Spec fields:** `catalog_item`, `ssh_public_key`, `user_data`, `run_strategy`
 - **Status fields:** `state` (STARTING, RUNNING, STOPPED, FAILED, DELETING, etc.)
 - **OSAC team status:** bare metal service actively being built (confirmed Jun 24)
@@ -168,7 +168,7 @@ on the instance.
 
 We can implement bare metal support using the same approach as MaaS:
 
-1. **Reconciler** polls `GET /api/fulfillment/v1/baremetal_instances`
+1. **Reconciler** polls `GET /api/fulfillment/v1/bare_metal_instances`
    periodically — this endpoint exists and works
 2. **Metering sweep** calculates duration-based usage from inventory
 3. **Ingest endpoint** accepts mock `osac.bare_metal.lifecycle` CloudEvents

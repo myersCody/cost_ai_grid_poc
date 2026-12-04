@@ -105,7 +105,7 @@ func (c *Client) ListTenants(ctx context.Context) ([]Tenant, error) {
 
 // ListBareMetalInstances returns all bare metal instances from OSAC.
 func (c *Client) ListBareMetalInstances(ctx context.Context) ([]BareMetalInstance, error) {
-	return listAll[BareMetalInstance](ctx, c, "/api/fulfillment/v1/baremetal_instances")
+	return listAll[BareMetalInstance](ctx, c, "/api/fulfillment/v1/bare_metal_instances")
 }
 
 // ListClusterCatalogItems returns all cluster catalog items from OSAC.
@@ -120,7 +120,7 @@ func (c *Client) ListComputeInstanceCatalogItems(ctx context.Context) ([]Catalog
 
 // ListBareMetalInstanceCatalogItems returns all bare metal catalog items from OSAC.
 func (c *Client) ListBareMetalInstanceCatalogItems(ctx context.Context) ([]CatalogItem, error) {
-	return listAll[CatalogItem](ctx, c, "/api/fulfillment/v1/baremetal_instance_catalog_items")
+	return listAll[CatalogItem](ctx, c, "/api/fulfillment/v1/bare_metal_instance_catalog_items")
 }
 
 type listResponse[T any] struct {

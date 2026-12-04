@@ -181,7 +181,7 @@ All three types share the same Go struct (`CatalogItem`).
 |---|---|---|
 | Cluster | `/api/fulfillment/v1/cluster_catalog_items` | `ListClusterCatalogItems` |
 | ComputeInstance | `/api/fulfillment/v1/compute_instance_catalog_items` | `ListComputeInstanceCatalogItems` |
-| BareMetalInstance | `/api/fulfillment/v1/baremetal_instance_catalog_items` | `ListBareMetalInstanceCatalogItems` |
+| BareMetalInstance | `/api/fulfillment/v1/bare_metal_instance_catalog_items` | `ListBareMetalInstanceCatalogItems` |
 
 Inventory table: `inventory_catalog_item` (with `item_type` column to distinguish).
 
@@ -225,10 +225,10 @@ message Metadata {
 | GET | `/api/fulfillment/v1/instance_types` | [`ListInstanceTypes`](../inventory-watcher/internal/osac/client.go) | Sync instance type catalog |
 | GET | `/api/fulfillment/v1/projects` | [`ListProjects`](../inventory-watcher/internal/osac/client.go) | Sync project hierarchy |
 | GET | `/api/fulfillment/v1/tenants` | [`ListTenants`](../inventory-watcher/internal/osac/client.go) | Sync tenant inventory |
-| GET | `/api/fulfillment/v1/baremetal_instances` | [`ListBareMetalInstances`](../inventory-watcher/internal/osac/client.go) | Reconcile bare metal inventory |
+| GET | `/api/fulfillment/v1/bare_metal_instances` | [`ListBareMetalInstances`](../inventory-watcher/internal/osac/client.go) | Reconcile bare metal inventory |
 | GET | `/api/fulfillment/v1/cluster_catalog_items` | [`ListClusterCatalogItems`](../inventory-watcher/internal/osac/client.go) | Sync cluster catalog items |
 | GET | `/api/fulfillment/v1/compute_instance_catalog_items` | [`ListComputeInstanceCatalogItems`](../inventory-watcher/internal/osac/client.go) | Sync compute catalog items |
-| GET | `/api/fulfillment/v1/baremetal_instance_catalog_items` | [`ListBareMetalInstanceCatalogItems`](../inventory-watcher/internal/osac/client.go) | Sync bare metal catalog items |
+| GET | `/api/fulfillment/v1/bare_metal_instance_catalog_items` | [`ListBareMetalInstanceCatalogItems`](../inventory-watcher/internal/osac/client.go) | Sync bare metal catalog items |
 
 ## Messages Not Yet in OSAC
 

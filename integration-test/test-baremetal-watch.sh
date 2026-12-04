@@ -54,7 +54,7 @@ echo ""
 echo "--- Setting up prerequisites ---"
 
 # Check OSAC connectivity
-curl -sf "$OSAC/api/fulfillment/v1/baremetal_instances" \
+curl -sf "$OSAC/api/fulfillment/v1/bare_metal_instances" \
     -H "Authorization: Bearer $TOKEN" > /dev/null 2>&1 \
     || { echo "ERROR: OSAC REST not reachable at $OSAC"; exit 1; }
 echo "  OSAC REST: OK"
@@ -88,7 +88,7 @@ echo "  Host type: $HOST_TYPE_ID"
 
 # Create a BM template
 echo "  Creating BM template..."
-BM_TEMPLATE_ID=$(curl -s -X POST "$OSAC/api/private/v1/baremetal_instance_templates" \
+BM_TEMPLATE_ID=$(curl -s -X POST "$OSAC/api/private/v1/bare_metal_instance_templates" \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $TOKEN" \
     -d "{
@@ -99,14 +99,14 @@ BM_TEMPLATE_ID=$(curl -s -X POST "$OSAC/api/private/v1/baremetal_instance_templa
     }" 2>/dev/null | jq -r '.id // empty')
 
 if [ -z "$BM_TEMPLATE_ID" ]; then
-    BM_TEMPLATE_ID=$(curl -s "$OSAC/api/fulfillment/v1/baremetal_instance_templates" \
+    BM_TEMPLATE_ID=$(curl -s "$OSAC/api/fulfillment/v1/bare_metal_instance_templates" \
         -H "Authorization: Bearer $TOKEN" 2>/dev/null | jq -r '.items[0].id // empty')
 fi
 echo "  BM template: $BM_TEMPLATE_ID"
 
 # Create a BM catalog item
 echo "  Creating BM catalog item..."
-BM_CATALOG_ID=$(curl -s -X POST "$OSAC/api/private/v1/baremetal_instance_catalog_items" \
+BM_CATALOG_ID=$(curl -s -X POST "$OSAC/api/private/v1/bare_metal_instance_catalog_items" \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $TOKEN" \
     -d "{
@@ -120,7 +120,7 @@ BM_CATALOG_ID=$(curl -s -X POST "$OSAC/api/private/v1/baremetal_instance_catalog
     }" 2>/dev/null | jq -r '.id // empty')
 
 if [ -z "$BM_CATALOG_ID" ]; then
-    BM_CATALOG_ID=$(curl -s "$OSAC/api/fulfillment/v1/baremetal_instance_catalog_items" \
+    BM_CATALOG_ID=$(curl -s "$OSAC/api/fulfillment/v1/bare_metal_instance_catalog_items" \
         -H "Authorization: Bearer $TOKEN" 2>/dev/null | jq -r '.items[0].id // empty')
 fi
 echo "  BM catalog item: $BM_CATALOG_ID"
@@ -143,7 +143,7 @@ echo "  BM inventory: $BM_INV_BEFORE"
 echo ""
 echo "--- Creating BareMetalInstance ---"
 BM_NAME="bm-watch-test-$(date +%s)"
-BM_RESPONSE=$(curl -s -X POST "$OSAC/api/private/v1/baremetal_instances" \
+BM_RESPONSE=$(curl -s -X POST "$OSAC/api/private/v1/bare_metal_instances" \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $TOKEN" \
     -d "{
@@ -188,7 +188,7 @@ check "BM in inventory" "1" "$BM_INV_AFTER"
 # ── 6. Delete and verify DELETE event ──
 echo ""
 echo "--- Delete BareMetalInstance ---"
-curl -s -X DELETE "$OSAC/api/fulfillment/v1/baremetal_instances/$BM_ID" \
+curl -s -X DELETE "$OSAC/api/fulfillment/v1/bare_metal_instances/$BM_ID" \
     -H "Authorization: Bearer $TOKEN" > /dev/null
 echo "  Deleted BM instance: $BM_ID"
 echo "  Waiting 10s for event propagation..."
